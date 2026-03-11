@@ -1,0 +1,69 @@
+body_names: [link_base, link_hip_pitch_l, link_hip_pitch_r, link_torso_yaw, link_hip_roll_l,
+  link_hip_roll_r, link_shoulder_pitch_l, link_shoulder_pitch_r, link_head_yaw, link_hip_yaw_l,
+  link_hip_yaw_r, link_shoulder_roll_l, link_shoulder_roll_r, link_knee_pitch_l, link_knee_pitch_r,
+  link_shoulder_yaw_l, link_shoulder_yaw_r, link_ankle_pitch_l, link_ankle_pitch_r,
+  link_elbow_pitch_l, link_elbow_pitch_r, link_ankle_roll_l, link_ankle_roll_r, link_elbow_yaw_l,
+  link_elbow_yaw_r]
+joint_sdk_names: [j00_hip_pitch_l, j01_hip_roll_l, j02_hip_yaw_l, j03_knee_pitch_l,
+  j04_ankle_pitch_l, j05_ankle_roll_l, j06_hip_pitch_r, j07_hip_roll_r, j08_hip_yaw_r,
+  j09_knee_pitch_r, j10_ankle_pitch_r, j11_ankle_roll_r, j12_waist_yaw, j13_shoulder_pitch_l,
+  j14_shoulder_roll_l, j15_shoulder_yaw_l, j16_elbow_pitch_l, j17_elbow_yaw_l, j18_shoulder_pitch_r,
+  j19_shoulder_roll_r, j20_shoulder_yaw_r, j21_elbow_pitch_r, j22_elbow_yaw_r, j23_head_yaw]
+joint_ids_map: [0, 6, 12, 1, 7, 13, 18, 23, 2, 8, 14, 19, 3, 9, 15, 20, 4, 10, 16,
+  21, 5, 11, 17, 22]
+step_dt: 0.02
+stiffness: [120.0, 120.0, 50.0, 120.0, 50.0, 50.0, 120.0, 120.0, 50.0, 120.0, 50.0,
+  50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+damping: [10.0, 10.0, 5.0, 10.0, 5.0, 5.0, 10.0, 10.0, 5.0, 10.0, 5.0, 5.0, 5.0, 5.0,
+  5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+default_joint_pos: [-0.23, -0.247, 0.00124, 0.000442, 0.00489, 0.202, 0.209, 0.00796,
+  0.00546, 0.00336, 0.131, -0.13, 0.482, 0.475, 0.00793, -0.00627, -0.236, -0.246,
+  -0.64, -0.647, -0.00029, 0.00475, -0.00448, 0.00818]
+commands: {}
+actions:
+  JointPositionAction:
+    clip: null
+    joint_names: [.*]
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    offset: [-0.23, -0.247, 0.00124, 0.000442, 0.00489, 0.202, 0.209, 0.00796, 0.00546,
+      0.00336, 0.131, -0.13, 0.482, 0.475, 0.00793, -0.00627, -0.236, -0.246, -0.64,
+      -0.647, -0.00029, 0.00475, -0.00448, 0.00818]
+    joint_ids: null
+observations:
+  motion_command:
+    params: {command_name: motion}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0]
+    history_length: 1
+  motion_anchor_ori_b:
+    params: {command_name: motion}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  base_ang_vel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0]
+    history_length: 1
+  joint_pos_rel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  joint_vel_rel:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
+  last_action:
+    params: {}
+    clip: null
+    scale: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    history_length: 1
